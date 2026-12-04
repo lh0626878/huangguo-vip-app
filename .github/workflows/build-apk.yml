@@ -14,6 +14,8 @@ jobs:
         rm -f android/local.properties
         FLUTTER_DIR=$(dirname $(dirname $(which flutter)))
         sed -i "s|/vol1/@appshare/octop-native/data/.octop/agents/alan/flutter-sdk|$FLUTTER_DIR|g" android/settings.gradle
+        sed -i 's/8.1.0/8.5.2/g' android/settings.gradle
+        sed -i 's/8.3/8.7/g' android/gradle/wrapper/gradle-wrapper.properties
     - run: flutter pub get
     - run: flutter build apk --release
     - uses: actions/upload-artifact@v4
