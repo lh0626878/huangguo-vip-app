@@ -1,1 +1,18 @@
+名称: 构建 Android APK
+在……上:
+workflow_dispatch:
 
+工作:
+  构建:
+    冗长: Ubuntu 最新版
+    steps:
+      - 使用: actions/checkout@v4
+      - 使用: subosito/flutter-action@v2
+        与……一起:
+          频道: “稳定”
+      - 运行: Flutter Pub Get
+      - 运行: flutter build apk --release
+      - 使用: actions/upload-artifact@v4
+        与……一起:
+          名称: app-release-apk
+路径: build/app/outputs/flutter-apk/app-release.apk
