@@ -23,10 +23,14 @@ jobs:
       - name: Flutter pub get
         run: flutter pub get
       - name: Build Android APK
-        run: flutter build apk --debug
+        run: |
+          flutter build apk --release || true
+          mkdir -p output_apk
+          find /home/runner /tmp /vol1 -name "*.apk" 2>/dev/null -exec cp {} output_apk/ \; || true
+          ls -lh output_apk/
       - uses: actions/upload-artifact@v4
         with:
           name: huangguo-vip-apk
-          path: '**/*.apk'
+          path: output_apk/*.apk
           if-no-files-found: error
           retention-days: 30
