@@ -10,7 +10,10 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
     - uses: subosito/flutter-action@v2
-    - run: rm -f android/local.properties
+    - run: |
+        rm -f android/local.properties
+        FLUTTER_DIR=$(dirname $(dirname $(which flutter)))
+        sed -i "s|/vol1/@appshare/octop-native/data/.octop/agents/alan/flutter-sdk|$FLUTTER_DIR|g" android/settings.gradle
     - run: flutter pub get
     - run: flutter build apk --release
     - uses: actions/upload-artifact@v4
